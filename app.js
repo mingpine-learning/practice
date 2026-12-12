@@ -269,6 +269,7 @@
   /* ---------------- daily challenge ---------------- */
   var DC = window.DailyCore;
   var SHOP_FALLBACK = 'https://payhip.com/PinyinSprouts';
+  var LIVE_URL = 'https://mingpine-learning.github.io/practice/';
   var MARK = { first: '\uD83D\uDFE9', retry: '\uD83D\uDFE8', shown: '\u2B1C' };
   var daily = { kind: 'maths', date: '', sets: { maths: null, chess: null } };
 
@@ -300,12 +301,14 @@
   function pageUrl() {
     var l = window.location;
     if (l.protocol === 'http:' || l.protocol === 'https:') return l.origin + l.pathname;
-    return SHOP_FALLBACK;
+    return LIVE_URL;
   }
   function resultCard(set) {
     var grid = set.results.map(function (r) { return MARK[r]; }).join('');
-    return 'Pinyin Sprouts Daily ' + (set.kind === 'maths' ? 'Maths' : 'Chess') + ' ' + set.date + ' (UTC)\n' +
-      grid + '  Time ' + fmtTime(elapsedMs(set)) + '\n' + pageUrl();
+    var mode = set.kind === 'maths' ? 'Maths' : 'Chess';
+    return 'Pinyin Sprouts Daily ' + mode + ' ' + set.date + ' (UTC)\n' +
+      grid + '  Time ' + fmtTime(elapsedMs(set)) + '\n' +
+      'Can you beat ' + fmtTime(elapsedMs(set)) + " on today's Daily " + mode + '?\n' + pageUrl();
   }
 
   function dailyOpened() {
@@ -451,6 +454,25 @@
     }
   });
 
+  /* native share (mobile / supported browsers); copy stays available for everyone */
+  var canShare = typeof navigator.share === 'function';
+  if (canShare) { $('dy-share').hidden = false; $('dy-copy').classList.remove('primary'); }
+  $('dy-share').addEventListener('click', function () {
+    var set = currentSet(), st = $('dy-copy-status');
+    var text = $('dy-text').value;
+    var title = 'Pinyin Sprouts Daily ' + (set.kind === 'maths' ? 'Maths' : 'Chess');
+    try {
+      navigator.share({ title: title, text: text }).then(function () {
+        st.className = 'feedback good'; st.textContent = 'Shared.';
+      }, function (err) {
+        if (err && err.name === 'AbortError') { st.textContent = ''; return; } // user closed the share sheet
+        st.className = 'feedback'; st.textContent = 'Sharing did not work. Use Copy result card instead.';
+      });
+    } catch (e) {
+      st.className = 'feedback'; st.textContent = 'Sharing did not work. Use Copy result card instead.';
+    }
+  });
+
   /* ---------------- print this set ---------------- */
   var PGLYPH = GLYPH;
   function miniBoard(p) {
@@ -505,7 +527,16 @@
       });
       sheet.appendChild(grid);
     }
-    var foot = el('p', 'pfoot', 'Free practice from Pinyin Sprouts: ' + pageUrl() + '  |  Printable packs: ' + SHOP_FALLBACK);
+    var foot = el('div', 'pfoot');
+    var qr = document.createElement('img');
+    qr.src = 'qr-practice.png';
+    qr.alt = 'QR code linking to the free practice page';
+    qr.className = 'pqr';
+    foot.appendChild(qr);
+    var ft = el('div', 'pfoottext');
+    ft.appendChild(el('p', '', 'Free practice from Pinyin Sprouts: ' + LIVE_URL));
+    ft.appendChild(el('p', '', 'Scan the code to play online. Printable packs: ' + SHOP_FALLBACK));
+    foot.appendChild(ft);
     sheet.appendChild(foot);
   }
   Array.prototype.forEach.call(document.querySelectorAll('[data-print]'), function (b) {

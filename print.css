@@ -8,7 +8,7 @@ body { background: #fff; color: #000; font-size: 11pt; }
 #print-sheet ol.pqs { margin: 0; padding-left: 8mm; }
 #print-sheet ol.pqs li { margin: 0 0 5mm; break-inside: avoid; page-break-inside: avoid; }
 #print-sheet ol.pqs.two { columns: 2; column-gap: 10mm; }
-#print-sheet ol.pqs.two li { margin-bottom: 1.6mm; font-size: 10pt; }
+#print-sheet ol.pqs.two li { margin-bottom: 1mm; font-size: 10pt; }
 #print-sheet .pa { display: block; margin-top: 1.5mm; color: #333; }
 #print-sheet .pboards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; }
 #print-sheet .pboards.many { grid-template-columns: repeat(4, 1fr); gap: 2mm 4mm; }
@@ -16,13 +16,16 @@ body { background: #fff; color: #000; font-size: 11pt; }
 #print-sheet .pboards.many .ptitle { font-size: 9pt; }
 #print-sheet .pitem { break-inside: avoid; page-break-inside: avoid; }
 #print-sheet .ptitle { margin: 0 0 1mm; font-weight: 600; font-size: 10pt; }
-#print-sheet .pboard { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); grid-template-rows: repeat(8, minmax(0, 1fr)); width: 100%; aspect-ratio: 1 / 1; border: 1.5pt solid #000; }
-#print-sheet .psq { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; min-width: 0; min-height: 0; overflow: hidden; font-size: 13pt; line-height: 1;
+#print-sheet .pboard { display: flex; flex-wrap: wrap; align-content: flex-start; width: 100%; aspect-ratio: 1 / 1; border: 1.5pt solid #000; }
+#print-sheet .psq { position: relative; display: flex; align-items: center; justify-content: center; width: 12.5%; height: 12.5%; flex: 0 0 12.5%; min-width: 0; min-height: 0; overflow: hidden; font-size: 13pt; line-height: 1;
   font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", "Arial Unicode MS", sans-serif; }
 #print-sheet .pboards.many .psq { font-size: 10pt; }
-#print-sheet .pboards.many .pboard { width: 72%; }
+#print-sheet .pboards.many .pboard { width: 66%; }
+#print-sheet .psq .pc { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
 #print-sheet .psq.light { background: #fff; }
 #print-sheet .psq.dark { background: #c8c8c8; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 #print-sheet .pc.w { color: #fff; text-shadow: -0.6pt 0 #000, 0.6pt 0 #000, 0 -0.6pt #000, 0 0.6pt #000; }
 #print-sheet .pc.b { color: #000; }
-#print-sheet .pfoot { margin-top: 3mm; border-top: 0.5pt solid #666; padding-top: 2mm; font-size: 9pt; color: #333; }
+#print-sheet .pfoot { display: flex; align-items: center; gap: 4mm; margin-top: 2mm; border-top: 0.5pt solid #666; padding-top: 1.5mm; font-size: 9pt; color: #333; }
+#print-sheet .pqr { width: 16mm; height: 16mm; image-rendering: pixelated; flex: 0 0 auto; }
+#print-sheet .pfoottext p { margin: 0 0 1mm; }
