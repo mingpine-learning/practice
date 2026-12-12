@@ -1,0 +1,28 @@
+/* Print layout: loaded only for printing (media="print"). No at-rules. */
+body { background: #fff; color: #000; font-size: 11pt; }
+.skip, .site-header, main, .site-footer { display: none !important; }
+#print-sheet { display: block; }
+#print-sheet .phead h1 { font-size: 18pt; margin: 0 0 2mm; }
+#print-sheet .phead p { margin: 0 0 2mm; }
+#print-sheet .pmeta { margin-bottom: 4mm !important; }
+#print-sheet ol.pqs { margin: 0; padding-left: 8mm; }
+#print-sheet ol.pqs li { margin: 0 0 5mm; break-inside: avoid; page-break-inside: avoid; }
+#print-sheet ol.pqs.two { columns: 2; column-gap: 10mm; }
+#print-sheet ol.pqs.two li { margin-bottom: 1.6mm; font-size: 10pt; }
+#print-sheet .pa { display: block; margin-top: 1.5mm; color: #333; }
+#print-sheet .pboards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; }
+#print-sheet .pboards.many { grid-template-columns: repeat(4, 1fr); gap: 2mm 4mm; }
+#print-sheet .pboards.many .pitem .pa { margin-top: 0.8mm; font-size: 9pt; }
+#print-sheet .pboards.many .ptitle { font-size: 9pt; }
+#print-sheet .pitem { break-inside: avoid; page-break-inside: avoid; }
+#print-sheet .ptitle { margin: 0 0 1mm; font-weight: 600; font-size: 10pt; }
+#print-sheet .pboard { display: grid; grid-template-columns: repeat(8, 1fr); width: 100%; aspect-ratio: 1 / 1; border: 1.5pt solid #000; }
+#print-sheet .psq { display: flex; align-items: center; justify-content: center; font-size: 13pt; line-height: 1;
+  font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", "Arial Unicode MS", sans-serif; }
+#print-sheet .pboards.many .psq { font-size: 10pt; }
+#print-sheet .pboards.many .pboard { width: 72%; }
+#print-sheet .psq.light { background: #fff; }
+#print-sheet .psq.dark { background: #c8c8c8; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+#print-sheet .pc.w { color: #fff; text-shadow: -0.6pt 0 #000, 0.6pt 0 #000, 0 -0.6pt #000, 0 0.6pt #000; }
+#print-sheet .pc.b { color: #000; }
+#print-sheet .pfoot { margin-top: 3mm; border-top: 0.5pt solid #666; padding-top: 2mm; font-size: 9pt; color: #333; }

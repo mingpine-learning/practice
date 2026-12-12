@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free KS2 Maths and Chess Puzzle Practice | Pinyin Sprouts</title>
+<meta name="description" content="Free KS2 maths practice with worked solutions and chess puzzles you can play in the browser. No sign-up, no tracking.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="print.css" media="print">
+</head>
+<body>
+<a class="skip" href="#main">Skip to practice</a>
+
+<header class="site-header">
+  <h1>Free practice</h1>
+  <p class="tagline">KS2 maths and chess puzzles, from Pinyin Sprouts</p>
+  <div class="tabs" role="tablist" aria-label="Choose practice">
+    <button id="tab-maths" role="tab" aria-selected="true" aria-controls="panel-maths" type="button">Maths practice</button>
+    <button id="tab-chess" role="tab" aria-selected="false" aria-controls="panel-chess" type="button" tabindex="-1">Chess puzzles</button>
+    <button id="tab-daily" role="tab" aria-selected="false" aria-controls="panel-daily" type="button" tabindex="-1">Daily challenge</button>
+  </div>
+</header>
+
+<main id="main">
+  <noscript><p class="notice">This practice page needs JavaScript. Nothing is sent anywhere; everything runs in your browser.</p></noscript>
+
+  <!-- ================= MATHS ================= -->
+  <section id="panel-maths" role="tabpanel" aria-labelledby="tab-maths">
+    <h2>KS2 maths practice</h2>
+    <p class="intro">Pick a topic, type your answer and press Check. The worked solution appears after you answer. Fractions can be typed like 3/4, and mixed numbers like 1 3/4.</p>
+
+    <div id="topics" class="chips" role="group" aria-label="Topic"></div>
+
+    <div class="card" id="mq-card">
+      <p class="meta"><span id="mq-topic"></span> <span id="mq-count"></span></p>
+      <p id="mq-text" class="question" tabindex="-1"></p>
+      <form id="mq-form" autocomplete="off" novalidate>
+        <label for="mq-input">Your answer</label>
+        <div class="row">
+          <input id="mq-input" type="text" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false">
+          <button id="mq-check" type="submit" class="primary">Check</button>
+        </div>
+      </form>
+      <div id="mq-feedback" class="feedback" role="status" aria-live="polite"></div>
+      <div id="mq-solution" class="solution" hidden>
+        <h3>Worked solution</h3>
+        <ol id="mq-steps"></ol>
+      </div>
+      <div class="row actions">
+        <button id="mq-next" type="button" class="primary" hidden>Next question</button>
+        <button id="mq-skip" type="button">Skip</button>
+      </div>
+    </div>
+
+    <p class="counter" aria-live="polite">Correct: <strong id="mq-correct">0</strong> out of <strong id="mq-answered">0</strong> answered
+      <button id="mq-restart" type="button" class="link">Start again</button></p>
+    <p class="row"><button id="mq-print" type="button" data-print>Print this set</button></p>
+  </section>
+
+  <!-- ================= CHESS ================= -->
+  <section id="panel-chess" role="tabpanel" aria-labelledby="tab-chess" hidden>
+    <h2>Chess puzzles</h2>
+    <p class="intro">Tap or click a piece, then tap or click where it should go. You can also use the arrow keys to move around the board and Enter or Space to select.</p>
+
+    <div class="row puzzle-nav">
+      <button id="cp-prev" type="button">Previous</button>
+      <label for="cp-select" class="sr">Choose puzzle</label>
+      <select id="cp-select"></select>
+      <button id="cp-next" type="button">Next</button>
+    </div>
+
+    <p id="cp-goal" class="goal"></p>
+    <div id="board" class="board" role="grid" aria-label="Chess board"></div>
+    <div id="cp-status" class="feedback" role="status" aria-live="polite"></div>
+    <div id="cp-explain" class="solution" hidden></div>
+
+    <div class="row actions">
+      <button id="cp-flip" type="button">Flip board</button>
+      <button id="cp-reset" type="button">Reset puzzle</button>
+      <button id="cp-show" type="button" hidden>Show the answer</button>
+      <button id="cp-nextbtn" type="button" class="primary" hidden>Next puzzle</button>
+    </div>
+    <p class="counter" aria-live="polite">Solved: <strong id="cp-solved">0</strong> of <strong id="cp-total">0</strong></p>
+    <p class="row"><button id="cp-print" type="button" data-print>Print this set</button></p>
+  </section>
+
+  <!-- ================= DAILY ================= -->
+  <section id="panel-daily" role="tabpanel" aria-labelledby="tab-daily" hidden>
+    <h2>Daily challenge</h2>
+    <p class="intro">A new set every day at midnight UTC. The timer starts when you begin and stays in this browser tab only.</p>
+    <div class="chips" role="group" aria-label="Daily set">
+      <button id="dy-kind-maths" type="button" aria-pressed="true">Daily Maths (5 questions)</button>
+      <button id="dy-kind-chess" type="button" aria-pressed="false">Daily Chess (3 puzzles)</button>
+    </div>
+    <p class="meta"><span id="dy-date"></span> <span id="dy-progress"></span> <span>Time: <strong id="dy-time">0:00</strong></span></p>
+
+    <div class="card" id="dy-maths">
+      <p class="meta"><span id="dm-topic"></span> <span id="dm-count"></span></p>
+      <p id="dm-text" class="question"></p>
+      <form id="dm-form" autocomplete="off" novalidate>
+        <label for="dm-input">Your answer</label>
+        <div class="row">
+          <input id="dm-input" type="text" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false">
+          <button id="dm-check" type="submit" class="primary">Check</button>
+        </div>
+      </form>
+      <div id="dm-feedback" class="feedback" role="status" aria-live="polite"></div>
+      <div id="dm-solution" class="solution" hidden>
+        <h3>Worked solution</h3>
+        <ol id="dm-steps"></ol>
+      </div>
+      <div class="row actions">
+        <button id="dm-next" type="button" class="primary" hidden>Next question</button>
+      </div>
+    </div>
+
+    <div id="dy-chess" hidden>
+      <p id="dc-goal" class="goal"></p>
+      <div id="dboard" class="board" role="grid" aria-label="Chess board"></div>
+      <div id="dc-status" class="feedback" role="status" aria-live="polite"></div>
+      <div id="dc-explain" class="solution" hidden></div>
+      <div class="row actions">
+        <button id="dc-flip" type="button">Flip board</button>
+        <button id="dc-show" type="button" hidden>Show the answer</button>
+        <button id="dc-nextbtn" type="button" class="primary" hidden>Next puzzle</button>
+      </div>
+    </div>
+
+    <div id="dy-result" class="card result" hidden>
+      <h3 id="dy-result-title">Today's challenge is finished</h3>
+      <p id="dy-grid" class="grid" aria-hidden="true"></p>
+      <label for="dy-text">Your result card</label>
+      <textarea id="dy-text" rows="5" readonly></textarea>
+      <p class="legend small">🟩 first try &nbsp; 🟨 after a retry &nbsp; ⬜ answer shown or skipped</p>
+      <div class="row actions">
+        <button id="dy-copy" type="button" class="primary">Copy result card</button>
+        <button id="dy-print" type="button" data-print>Print this set</button>
+      </div>
+      <p id="dy-copy-status" class="feedback" role="status" aria-live="polite"></p>
+    </div>
+    <p class="row" id="dy-print-early"><button id="dy-print2" type="button" data-print>Print this set</button></p>
+  </section>
+
+</main>
+
+
+<!-- filled only for printing -->
+<div id="print-sheet" aria-hidden="true"></div>
+
+<footer class="site-footer">
+  <p class="shops">Free practice from Pinyin Sprouts &mdash; more printable packs on
+    <a href="https://payhip.com/PinyinSprouts" target="_blank" rel="noopener">Payhip</a> and
+    <a href="https://lessonplanned.co.uk/author/PinyinSprouts/?author-profile=true" target="_blank" rel="noopener">Lesson Planned</a>.</p>
+  <p class="small">Everything runs in your browser. No ads and no tracking, and nothing you type is stored or sent anywhere. Questions and puzzles were written for this page and checked by a computer program. Answers are not a substitute for classroom teaching.</p>
+</footer>
+
+<script src="puzzles.js"></script>
+<script src="daily.js"></script>
+<script src="engine.js"></script>
+<script src="maths.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
